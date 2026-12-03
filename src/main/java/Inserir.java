@@ -6,6 +6,7 @@ public class Inserir {
      * @param estoque matriz que representa o estoque de produtos
      */
     public static void criarProduto(String[][] estoque){
+        boolean editando = false;
         int idLivre = -1;
         for (int i = 0; i < estoque.length; i++) {
             if (estoque[i][0] == null){
@@ -22,7 +23,7 @@ public class Inserir {
 
         for (int i = 0; i < estoque[i].length; i++) {
             switch (i){
-                case 0 -> estoque[idLivre][i] = Utils.lerDescricao(estoque, "Digite a descrição:");
+                case 0 -> estoque[idLivre][i] = Utils.lerDescricao(estoque, "Digite a descrição:", editando);
                 case 1 -> estoque[idLivre][i] = String.valueOf(Utils.lerPreco("Digite o preço:"));
                 case 2 -> estoque[idLivre][i] = String.valueOf(Utils.lerQuantidade("Digite a quantidade:"));
             }

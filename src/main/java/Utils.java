@@ -200,7 +200,7 @@ public class Utils {
      * @param msg mensagem para imprimir no console para o usuário
      * @return descrição válida para um produto
      */
-    public static String lerDescricao(String[][] estoque, String msg){
+    public static String lerDescricao(String[][] estoque, String msg, boolean editando){
 
         boolean valido = false;
         String texto = "";
@@ -222,12 +222,14 @@ public class Utils {
                     throw new IllegalArgumentException("A descrição não pode conter só digitos!");
                 }
 
-                for (int i = 0; i < estoque.length; i++) {
-                    if (Objects.equals(estoque[i][0], texto)){
-                        throw new IllegalArgumentException("Já existe um produto com esse nome!");
+                if (!editando){
+                    for (int i = 0; i < estoque.length; i++) {
+                        if (Objects.equals(estoque[i][0], texto)){
+                            throw new IllegalArgumentException("Já existe um produto com esse nome!");
+                        }
                     }
-
                 }
+
 
                 texto = texto.replaceAll("\\s+", " ");
                 valido = true;
