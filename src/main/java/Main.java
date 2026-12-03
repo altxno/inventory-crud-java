@@ -1,5 +1,5 @@
 import java.util.Scanner;
-//TODO consertar exclusão
+
 public class Main {
 
     static Scanner sc = new Scanner(System.in);

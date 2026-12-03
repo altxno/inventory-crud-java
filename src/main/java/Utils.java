@@ -198,9 +198,12 @@ public class Utils {
      *     e se já tem um produto cadastrado com o mesmo nome
      * @param estoque matriz que representa os produtos em estoque
      * @param msg mensagem para imprimir no console para o usuário
+     * @param idEscolhido verifica se o parâmetro é diferente de -1,
+     *                    se for significa que recebeu o ID e precisa validar
+     *                    nomes duplicados na edição
      * @return descrição válida para um produto
      */
-    public static String lerDescricao(String[][] estoque, String msg, boolean editando){
+    public static String lerDescricao(String[][] estoque, String msg, int idEscolhido){
 
         boolean valido = false;
         String texto = "";
@@ -222,14 +225,13 @@ public class Utils {
                     throw new IllegalArgumentException("A descrição não pode conter só digitos!");
                 }
 
-                if (!editando){
+                if (idEscolhido != -1){
                     for (int i = 0; i < estoque.length; i++) {
-                        if (Objects.equals(estoque[i][0], texto)){
+                        if (Objects.equals(estoque[i][0], texto) && i != idEscolhido){
                             throw new IllegalArgumentException("Já existe um produto com esse nome!");
                         }
                     }
                 }
-
 
                 texto = texto.replaceAll("\\s+", " ");
                 valido = true;

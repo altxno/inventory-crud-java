@@ -4,7 +4,6 @@ public class Editar {
         public static void editarProduto(String[][] estoque){
 
             int idEscolhido = Utils.lerInt("Digite o ID do produto para editar:");
-            boolean editando = true;
 
             if (idEscolhido < 0 || idEscolhido > estoque.length-1){
                 System.out.println("ID inválido");
@@ -19,7 +18,7 @@ public class Editar {
             System.out.printf("Editando [%s] - DESC:%s - VALOR:R$%s - QTD:%s %n", idEscolhido, estoque[idEscolhido][0], estoque[idEscolhido][1], estoque[idEscolhido][2]);
             for (int i = 0; i < estoque[i].length; i++) {
                 switch (i){
-                    case 0 -> estoque[idEscolhido][i] = Utils.lerDescricao(estoque, "[EDITAR] Digite a descrição:", editando);
+                    case 0 -> estoque[idEscolhido][i] = Utils.lerDescricao(estoque, "[EDITAR] Digite a descrição:", idEscolhido);
                     case 1 -> estoque[idEscolhido][i] = String.valueOf(Utils.lerPreco("[EDITAR] Digite o preço:"));
                     case 2 -> estoque[idEscolhido][i] = String.valueOf(Utils.lerQuantidade("[EDITAR] Digite a quantidade:"));
                 }
