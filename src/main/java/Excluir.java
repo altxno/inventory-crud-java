@@ -1,7 +1,7 @@
 public class Excluir {
 
     public static String[][] opcaoExcluir(String[][] estoque, int idProduto){
-        if (idProduto > estoque.length-1){
+        if (idProduto > estoque.length-1 || idProduto < 0){
             System.out.println("ID inválido");
             Utils.aguarde(3);
             return estoque;

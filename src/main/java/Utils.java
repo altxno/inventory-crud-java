@@ -212,8 +212,8 @@ public class Utils {
                 if (texto.isBlank()){
                     throw new IllegalArgumentException("Está vazio");
                 }
-                if (texto.length() > 40){
-                    throw new IllegalArgumentException("Descrição acima do limite (40)!");
+                if (texto.length() > 30){
+                    throw new IllegalArgumentException("Descrição acima do limite (30)!");
                 }
                 if (texto.length() < 3){
                     throw new IllegalArgumentException("Descrição abaixo do limite (3)!");
