@@ -3,6 +3,11 @@ public class Editar {
 
         public static void editarProduto(String[][] estoque){
 
+            if (Utils.vazio(estoque)){
+                System.out.println("Não há nada para editar!");
+                Utils.aguarde(2);
+                return;
+            }
             int idEscolhido = Utils.lerInt("Digite o ID do produto para editar:");
 
             if (idEscolhido < 0 || idEscolhido > estoque.length-1){

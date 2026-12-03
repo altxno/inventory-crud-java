@@ -17,11 +17,9 @@ public class Main {
         estoque[4][1] = "2.0";
         estoque[4][2] = "10";
 
-        int opcao;
-
         while (true){
+            int opcao;
             Exibir.desenharMenu();
-
             opcao = Utils.lerInt("Digite a opção:");
 
             switch (opcao){
@@ -29,11 +27,8 @@ public class Main {
                 case 1 -> Exibir.desenharEstoque(estoque);
                 case 2 -> Inserir.criarProduto(estoque);
                 case 3 -> Editar.editarProduto(estoque);
-                case 4 -> Excluir.opcaoExcluir(estoque, Utils.lerInt("Insira o ID para excluir:"));
-                default -> {
-                    System.out.println("Opção inválida");
-                    Utils.aguarde(1);
-                }
+                case 4 -> Excluir.opcaoExcluir(estoque);
+                default -> System.out.println("Opção inválida");
             }
         }
     }

@@ -1,6 +1,13 @@
 public class Excluir {
 
-    public static String[][] opcaoExcluir(String[][] estoque, int idProduto){
+    /**
+     * Menu com as opções de exclusão (pacial ou total), e validação/verificação de dados <p>
+     *     Redireciona para a função
+     * @param estoque matriz contendo os dados do estoque
+     * @return o estoque modificado
+     */
+    public static String[][] opcaoExcluir(String[][] estoque){
+        int idProduto = Utils.lerInt("Insira o ID para excluir:");
         if (idProduto > estoque.length-1 || idProduto < 0){
             System.out.println("ID inválido");
             Utils.aguarde(3);
@@ -17,11 +24,8 @@ public class Excluir {
             return estoque;
         }
 
-        System.out.printf("[%s] %s %n", idProduto, estoque[idProduto][0]);
-        System.out.println("""
-                1. Excluir algumas unidades
-                2. Excluir produto
-                """);
+        System.out.printf("[%s] DESC:%s QUANTIDADE: %s un %n", idProduto, estoque[idProduto][0], estoque[idProduto][2]);
+        System.out.println("1. Excluir algumas unidades\n2. Excluir produto");
         int opcao = Utils.lerInt("Digite a opção:");
 
         switch (opcao) {
