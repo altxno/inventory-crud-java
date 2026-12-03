@@ -1,15 +1,13 @@
 public class Excluir {
 
-    static int c = 0;
-
     public static String[][] opcaoExcluir(String[][] estoque, int idProduto){
-        if (Utils.vazio(estoque)){
-            System.out.println("Não há nada para excluir!");
+        if (idProduto > estoque.length-1){
+            System.out.println("ID inválido");
             Utils.aguarde(3);
             return estoque;
         }
-        if (idProduto > estoque.length-1){
-            System.out.println("ID inválido");
+        if (Utils.vazio(estoque)){
+            System.out.println("Não há nada para excluir!");
             Utils.aguarde(3);
             return estoque;
         }
@@ -26,12 +24,12 @@ public class Excluir {
                 """);
         int opcao = Utils.lerInt("Digite a opção:");
 
-
         switch (opcao) {
             case 1 -> excluirQuantidade(estoque, idProduto);
             case 2 -> excluirProduto(estoque, idProduto);
             default -> {
                 System.out.println("Opção inválida");
+                Utils.aguarde(3);
                 return estoque;
             }
         }
@@ -39,8 +37,6 @@ public class Excluir {
     }
 
     public static String[][] excluirProduto(String[][] estoque, int idProduto){
-
-
 
         estoque[idProduto][0] = null;
         estoque[idProduto][1] = null;
@@ -52,23 +48,26 @@ public class Excluir {
     }
 
     public static String[][] excluirQuantidade(String[][] estoque, int idProduto){
-        int quantidadeExcluir = Utils.lerQuantidade("Informe a quantidade que deseja excluir do produto ["+idProduto+"]");
-        int valorAntigo = Integer.parseInt(estoque[idProduto][2]);
-        int valorNovo = valorAntigo - quantidadeExcluir;
+        int quantidadeAtual = Integer.parseInt(estoque[idProduto][2]);
+        int quantidadeExcluir;
 
-        if (valorAntigo < quantidadeExcluir){
-            System.out.println("Você não pode excluir mais do que você tem!");
-            valorNovo = 0;
-            excluirQuantidade(estoque, idProduto);
-        } else if (valorAntigo == quantidadeExcluir){
-            return excluirProduto(estoque, idProduto);
+        while(true){
+            quantidadeExcluir = Utils.lerQuantidade("Informe a quantidade que deseja excluir do produto ["+idProduto+"]");
+            if (quantidadeAtual < quantidadeExcluir){
+                System.out.println("Você não pode excluir mais do que você tem!");
+                Utils.aguarde(3);
+                continue;
+            } else if (quantidadeAtual == quantidadeExcluir){
+                return excluirProduto(estoque, idProduto);
+            }
+            break;
         }
 
-        String strValorNovo = String.valueOf(valorNovo);
-        estoque[idProduto][2] = strValorNovo;
+        int quantidadeNova = quantidadeAtual - quantidadeExcluir;
+        String strQuantidadeNova = String.valueOf(quantidadeNova);
+        estoque[idProduto][2] = strQuantidadeNova;
 
-        System.out.println(c==0? quantidadeExcluir+" unidade(s) excluídas":"");
-        c++;
+        System.out.println(quantidadeExcluir+" unidade(s) excluídas");
         Utils.aguarde(3);
         return estoque;
     }
